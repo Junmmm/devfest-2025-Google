@@ -1,6 +1,6 @@
 # Chrome DevTools MCP Server Workshop
 
-这是一个为 Google DevFest 2024 创建的 Workshop 网站，展示 Chrome DevTools MCP Server 技术。
+这是一个为 Google DevFest 2025 创建的 Workshop 网站，展示 Chrome DevTools MCP Server 技术。
 
 ## 项目特点
 
@@ -77,8 +77,8 @@ MIT License
 ## 联系方式
 
 - 邮箱：wesliecoding@gmail.com
-- GitHub: [your-username](https://github.com/your-username)
+- GitHub: [Junmmm](https://github.com/your-username)
 
 ---
 
-**Made with ❤️ for Google DevFest 2024**
+**Made with ❤️ for Google DevFest 2025**

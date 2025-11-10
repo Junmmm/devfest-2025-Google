@@ -44,7 +44,7 @@
                     <span>Google DevFest 2025</span>
                 </div>
                 <h1 class="hero-title">
-                    Chrome DevTools
+                    Chrome DevTools<br>
                     <span class="gradient-text">MCP Server</span> Workshop
                 </h1>
                 <p class="hero-description">
@@ -137,6 +137,58 @@
                     </ul>
                 </div>
             </div>
+            
+            <!-- 实践成果展示 -->
+            <div class="practice-section">
+                <div class="section-header">
+                    <h3>🎯 本次 DevFest 实践成果</h3>
+                    <p>在本次 DevFest 中，我深入参与了多项前沿技术实践，将理论知识与实际应用相结合</p>
+                </div>
+                
+                <div class="practice-grid">
+                    <div class="practice-card">
+                        <div class="practice-icon">🌐</div>
+                        <h4>Chrome DevTools MCP Server 实操</h4>
+                        <p class="practice-description">
+                            通过自建网站实践 Chrome DevTools Protocol 与 MCP Server 的集成，
+                            实现了 AI 助手对浏览器的自动化控制和调试能力
+                        </p>
+                        <div class="practice-features">
+                            <span class="feature-badge">网站搭建</span>
+                            <span class="feature-badge">协议集成</span>
+                            <span class="feature-badge">自动化测试</span>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <div class="practice-icon">🤖</div>
+                        <h4>Gemini 模型微调实践</h4>
+                        <p class="practice-description">
+                            在 Hugging Face 平台上成功上传开源微调 Emoji 模型，
+                            实现了基于表情符号的智能对话交互功能
+                        </p>
+                        <div class="practice-features">
+                            <span class="feature-badge">模型微调</span>
+                            <span class="feature-badge">平台部署</span>
+                            <span class="feature-badge">Chat 交互</span>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <div class="practice-icon">☁️</div>
+                        <h4>Google Cloud 技术探索</h4>
+                        <p class="practice-description">
+                            在 Google Cloud 平台上深度体验 Gemini 模型服务，
+                            并探索了 Nano Banana 等轻量级 AI 解决方案的应用场景
+                        </p>
+                        <div class="practice-features">
+                            <span class="feature-badge">云端部署</span>
+                            <span class="feature-badge">模型测试</span>
+                            <span class="feature-badge">性能优化</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -209,9 +261,14 @@
                 <h3>💻 使用示例</h3>
                 <div class="code-block">
                     <pre><code>// AI 助手通过 MCP 控制浏览器
-const result = await mcpServer.navigateToPage('https://example.com');
-await mcpServer.takeScreenshot();
-const performance = await mcpServer.getPerformanceMetrics();</code></pre>
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}</code></pre>
                 </div>
             </div>
         </div>
@@ -240,27 +297,45 @@ const performance = await mcpServer.getPerformanceMetrics();</code></pre>
                         <h4>技术兴趣</h4>
                         <div class="interest-tags">
                             <span class="interest-tag">后端开发</span>
-                            <span class="interest-tag">云原生</span>
-                            <span class="interest-tag">微服务架构</span>
-                            <span class="interest-tag">DevOps</span>
-                            <span class="interest-tag">AI 工程化</span>
+                            <span class="interest-tag">AI应用开发</span>
+                            <span class="interest-tag">健身💪强身健体</span>
+                            <span class="interest-tag">游泳🏊</span>
+                            <span class="interest-tag">旅行📷</span>
                         </div>
                     </div>
                     
                     <div class="project-section">
-                        <h4>项目经验</h4>
-                        <div class="project-list">
-                            <div class="project-item">
-                                <h5>微服务架构设计</h5>
-                                <p>设计并实现基于云原生的微服务架构，支持高并发场景</p>
+                        <h4>个人简介</h4>
+                        <div class="project-grid">
+                            <div class="project-card">
+                                <div class="project-icon">💻</div>
+                                <h5>后端开发</h5>
+                                <p class="project-description">北京某互联网上市公司一枚在职后端开发工程师</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">Java/Python</span>
+                                    <span class="project-tag">微服务</span>
+                                    <span class="project-tag">分布式系统</span>
+                                </div>
                             </div>
-                            <div class="project-item">
+                            <div class="project-card">
+                                <div class="project-icon">🤖</div>
                                 <h5>AI 应用开发</h5>
-                                <p>开发基于大语言模型的智能应用，提升开发效率</p>
+                                <p class="project-description">开发基于大语言模型的智能应用，提升开发效率</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">LLM</span>
+                                    <span class="project-tag">智能助手</span>
+                                    <span class="project-tag">效率工具</span>
+                                </div>
                             </div>
-                            <div class="project-item">
-                                <h5>DevOps 平台建设</h5>
-                                <p>构建自动化部署和监控平台，优化开发流程</p>
+                            <div class="project-card">
+                                <div class="project-icon">📷</div>
+                                <h5>旅行摄影</h5>
+                                <p class="project-description">探索北京ing...记录北漂生活美好时刻</p>
+                                <div class="project-tags">
+                                    <span class="project-tag">城市探索</span>
+                                    <span class="project-tag">生活记录</span>
+                                    <span class="project-tag">摄影分享</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -272,7 +347,7 @@ const performance = await mcpServer.getPerformanceMetrics();</code></pre>
     <!-- 页脚 -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2024 Google DevFest Workshop. 探索 AI 与浏览器开发的新可能。</p>
+            <p>&copy; 2025 Google DevFest Workshop. 探索 AI 与浏览器开发的新可能。</p>
         </div>
     </footer>
 

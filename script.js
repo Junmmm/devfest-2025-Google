@@ -146,8 +146,16 @@ class DevFestWebsite {
         const pages = document.querySelectorAll('.page');
         pages.forEach(page => {
             page.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-            page.style.opacity = '0';
-            page.style.transform = 'translateY(20px)';
+            
+            // 只有非活动页面才设置隐藏状态
+            if (!page.classList.contains('active')) {
+                page.style.opacity = '0';
+                page.style.transform = 'translateY(20px)';
+            } else {
+                // 活动页面保持可见状态
+                page.style.opacity = '1';
+                page.style.transform = 'translateY(0)';
+            }
         });
     }
 
@@ -188,19 +196,77 @@ class DevFestWebsite {
     setupTypewriterEffect() {
         const heroTitle = document.querySelector('.hero-title');
         if (heroTitle) {
-            const text = heroTitle.innerHTML;
+            // 保存原始HTML内容
+            const originalHTML = heroTitle.innerHTML;
+            
+            // 提取纯文本内容（去除HTML标签）
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = originalHTML;
+            const plainText = tempDiv.textContent || tempDiv.innerText || '';
+            
+            // 清空标题内容
             heroTitle.innerHTML = '';
             
             let i = 0;
             const typeWriter = () => {
-                if (i < text.length) {
-                    heroTitle.innerHTML += text.charAt(i);
+                if (i < plainText.length) {
+                    // 重建HTML结构，只显示已输入的文本部分
+                    const currentText = plainText.substring(0, i + 1);
+                    
+                    // 使用原始HTML结构，但只显示已输入的文本
+                    let newHTML = originalHTML;
+                    
+                    // 替换文本内容，保持HTML结构
+                    const textNodes = this.extractTextNodes(originalHTML);
+                    let currentPos = 0;
+                    
+                    for (const node of textNodes) {
+                        const nodeText = node.text;
+                        if (currentPos + nodeText.length <= i + 1) {
+                            // 整个节点文本都已显示
+                            currentPos += nodeText.length;
+                        } else {
+                            // 部分节点文本需要截断
+                            const visibleLength = i + 1 - currentPos;
+                            const visibleText = nodeText.substring(0, visibleLength);
+                            newHTML = newHTML.replace(node.text, visibleText + nodeText.substring(visibleLength));
+                            break;
+                        }
+                    }
+                    
+                    heroTitle.innerHTML = newHTML;
                     i++;
                     setTimeout(typeWriter, 50);
+                } else {
+                    // 打字完成，恢复完整的HTML
+                    heroTitle.innerHTML = originalHTML;
                 }
             };
             typeWriter();
         }
+    }
+    
+    // 提取HTML中的文本节点
+    extractTextNodes(html) {
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = html;
+        const textNodes = [];
+        
+        const extract = (node) => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                textNodes.push({
+                    text: node.textContent,
+                    parent: node.parentNode
+                });
+            } else {
+                for (const child of node.childNodes) {
+                    extract(child);
+                }
+            }
+        };
+        
+        extract(tempDiv);
+        return textNodes;
     }
 
     // 滚动到指定区域（用于按钮）
